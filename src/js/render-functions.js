@@ -2,7 +2,7 @@ import GLightbox from 'glightbox';
 import 'glightbox/dist/css/glightbox.min.css';
 const gallery = document.querySelector('.gallery');
 const loader = document.querySelector('.loader');
-const lightbox = GLightbox({ selector: '.glightbox' });
+const lightbox = GLightbox({ selector: '.glightbox', loop: true });
 export function createGallery(images) {
   const fragment = document.createDocumentFragment();
   images.forEach(
@@ -23,6 +23,7 @@ export function createGallery(images) {
       const image = document.createElement('img');
       image.src = webformatURL;
       image.alt = tags;
+      link.setAttribute('data-description', tags);
       link.append(image);
       const stats = document.createElement('dl');
       Object.entries({
