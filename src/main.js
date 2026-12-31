@@ -38,11 +38,7 @@ form.addEventListener('submit', event => {
       }
     })
     .catch(error => {
-      notify(
-        error.message === 'Missing Pixabay key'
-          ? 'Pixabay API key is missing.'
-          : error.message
-      );
+      notify(error.message);
     })
     .finally(() => {
       hideLoader();
