@@ -3,6 +3,8 @@ import axios from 'axios';
 export function getImagesByQuery(query) {
   return axios
     .get('https://pixabay.com/api/', {
+      adapter: 'fetch',
+      fetchOptions: { referrerPolicy: 'no-referrer' },
       params: {
         key: import.meta.env.VITE_PIXABAY_KEY,
         q: query,
