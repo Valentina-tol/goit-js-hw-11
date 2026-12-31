@@ -17,7 +17,7 @@ form.addEventListener('submit', event => {
   const query = form.elements['search-text'].value.trim();
   if (button.disabled) return;
   if (!query) {
-    notify('Please enter a search term.');
+    iziToast.info({ message: 'Please enter a search term.', position: 'topRight' });
     return;
   }
   clearGallery();
@@ -37,8 +37,8 @@ form.addEventListener('submit', event => {
         notify('Unable to display the gallery.');
       }
     })
-    .catch(error => {
-      notify(error.message);
+    .catch(() => {
+      notify('We couldn’t load the images. Please try again in a moment.');
     })
     .finally(() => {
       hideLoader();
