@@ -6,7 +6,7 @@ export function getImagesByQuery(query) {
       adapter: 'fetch',
       fetchOptions: { referrerPolicy: 'no-referrer' },
       params: {
-        key: import.meta.env.VITE_PIXABAY_KEY,
+        key: '59502374-d8c902b7abf35802e95920ab7',
         q: query,
         image_type: 'photo',
         orientation: 'horizontal',
