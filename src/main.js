@@ -31,13 +31,17 @@ form.addEventListener('submit', event => {
         );
         return;
       }
-      createGallery(hits);
+      try {
+        createGallery(hits);
+      } catch {
+        notify('Unable to display the gallery.');
+      }
     })
     .catch(error => {
       notify(
         error.message === 'Missing Pixabay key'
           ? 'Pixabay API key is missing.'
-          : 'Unable to load images. Please try again!'
+          : error.message
       );
     })
     .finally(() => {
