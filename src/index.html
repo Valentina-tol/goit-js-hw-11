@@ -1,14 +1,28 @@
-<!DOCTYPE html>
-<html lang="uk">
+<!doctype html>
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>GoIT · Домашнє завдання</title>
+    <link rel="icon" href="data:," />
+    <title>Pixabay Image Search</title>
     <link rel="stylesheet" href="./css/styles.css" />
   </head>
   <body>
-    <!-- Розмітку додавай тут за технічним завданням -->
-
+    <main>
+      <form class="form">
+        <label
+          ><input
+            type="text"
+            name="search-text"
+            aria-label="Search images"
+            placeholder="Search images..."
+            maxlength="100"
+            required /></label
+        ><button type="submit">Search</button>
+      </form>
+      <span class="loader" role="status" aria-label="Loading images"></span>
+      <ul class="gallery"></ul>
+    </main>
     <script type="module" src="./main.js"></script>
   </body>
 </html>
