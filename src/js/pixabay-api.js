@@ -1,14 +1,21 @@
 import axios from 'axios';
-const key = (import.meta.env.VITE_PIXABAY_KEY || '')
+const configured = (import.meta.env.VITE_PIXABAY_KEY || '')
   .trim()
   .replace(/^['"]|['"]$/g, '')
   .replace(/^(?:VITE_PIXABAY_KEY|key)\s*=\s*/i, '')
   .replace(/^['"]|['"]$/g, '')
   .trim();
+const key = (configured.match(/(?:^|[?&])key=([^&#\s]+)/i)?.[1] || configured)
+  .split('&')[0].trim();
 export function getImagesByQuery(query) {
   if (!key) return Promise.reject(new Error('Missing Pixabay key'));
+  if (!/^\d+-[a-zA-Z0-9_-]+$/.test(key)) {
+    return Promise.reject(new Error('Invalid Pixabay key format. Check GitHub Secrets.'));
+  }
   return axios
     .get('https://pixabay.com/api/', {
+      adapter: 'fetch',
+      fetchOptions: { referrerPolicy: 'no-referrer' },
       params: {
         key,
         q: query,
@@ -25,6 +32,9 @@ export function getImagesByQuery(query) {
     .catch(error => {
       const status = error.response?.status;
       let message = 'Unable to reach Pixabay. Check your connection.';
+      if (!status && error.code !== 'ERR_NETWORK' && error.code !== 'ECONNABORTED') {
+        message = 'Request setup failed.';
+      }
       if (status === 400 && /key/i.test(String(error.response.data))) {
         message = 'Pixabay rejected the API key. Please check the site configuration.';
       } else if (status === 429) {
